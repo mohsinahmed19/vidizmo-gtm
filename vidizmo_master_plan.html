@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIDIZMO GTM Master Plan 2025–2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f3ee;
+    --accent: #e63329;
+    --gold: #c9982a;
+    --steel: #2a3d5c;
+    --mist: #e8e5dd;
+    --highlight: #fef3cd;
+    --green: #1a6b4a;
+    --green-light: #e8f5ef;
+    --red-light: #fdecea;
+    --blue-light: #e8edf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 2rem;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    padding-right: 2rem;
+    border-right: 1px solid #333;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+  }
+  .nav a {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 600;
+    color: #999;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0 1rem;
+    white-space: nowrap;
+    height: 52px;
+    display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .nav a:hover, .nav a.active { color: #fff; border-bottom-color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    display: none;
+    padding: 80px 0 60px;
+    min-height: 100vh;
+  }
+  section.active { display: block; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .section-hero {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--steel) 100%);
+    padding: 100px 0 60px;
+    color: white;
+  }
+  .section-hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+    line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-desc { font-size: 15px; color: #aab; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .hero-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 1.25rem;
+  }
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--gold);
+  }
+  .hero-stat .lbl { font-size: 12px; color: #99a; margin-top: 4px; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .card {
+    background: white; border: 1px solid #e8e5dd;
+    border-radius: 10px; padding: 1.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+  .card-sub { font-size: 12px; color: #888; margin-top: 2px; }
+
+  /* PAGE HEADERS */
+  .page-header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 2px solid var(--mist); }
+  .page-header .eyebrow {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: .5rem;
+  }
+  .page-header h1 {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    margin-bottom: .75rem; line-height: 1.2;
+  }
+  .page-header p { color: #555; max-width: 680px; font-size: 15px; }
+
+  /* TABS */
+  .tab-bar {
+    display: flex; gap: 0; border-bottom: 2px solid var(--mist);
+    margin-bottom: 2rem; overflow-x: auto;
+  }
+  .tab-btn {
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    padding: .75rem 1.25rem; border: none; background: none; cursor: pointer;
+    color: #999; border-bottom: 2px solid transparent; margin-bottom: -2px;
+    white-space: nowrap; transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 14px; }
+  th {
+    background: var(--ink); color: white;
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    padding: .75rem 1rem; text-align: left;
+  }
+  td { padding: .7rem 1rem; border-bottom: 1px solid var(--mist); vertical-align: top; }
+  tr:hover td { background: #fafaf8; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .tag-red { background: var(--red-light); color: var(--accent); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+  .tag-blue { background: var(--blue-light); color: var(--steel); }
+  .tag-gold { background: var(--highlight); color: #8a6200; }
+
+  /* MARKET STATS */
+  .market-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .market-box {
+    background: white; border: 1px solid var(--mist); border-radius: 10px;
+    padding: 1.5rem; text-align: center;
+  }
+  .market-box .big { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--steel); }
+  .market-box .cagr { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 4px; }
+  .market-box .label { font-size: 12px; color: #888; margin-top: 6px; }
+
+  /* PROCESS STEPS */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 1.5rem; position: relative;
+    padding-bottom: 2rem;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); color: white;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; z-index: 1;
+  }
+  .step-line {
+    position: absolute; left: 17px; top: 36px; bottom: 0;
+    width: 2px; background: var(--mist);
+  }
+  .step:last-child .step-line { display: none; }
+  .step-body { flex: 1; padding-top: 6px; }
+  .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: .5rem; }
+  .step-desc { font-size: 14px; color: #555; }
+
+  /* KPI BARS */
+  .kpi-list { display: flex; flex-direction: column; gap: 1rem; }
+  .kpi-item { background: white; border: 1px solid var(--mist); border-radius: 8px; padding: 1rem 1.25rem; }
+  .kpi-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
+  .kpi-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; }
+  .kpi-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--accent); }
+  .kpi-bar-bg { background: var(--mist); border-radius: 4px; height: 6px; }
+  .kpi-bar { height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--steel), var(--accent)); }
+  .kpi-desc { font-size: 12px; color: #888; margin-top: 6px; }
+
+  /* PERSONA CARDS */
+  .personas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+  .persona {
+    background: white; border: 1px solid var(--mist); border-radius: 10px;
+    padding: 1.5rem; border-top: 4px solid var(--steel);
+  }
+  .persona h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: .5rem; }
+  .persona .role { font-size: 12px; color: #888; margin-bottom: 1rem; }
+  .persona ul { padding-left: 1rem; font-size: 13px; color: #555; }
+  .persona ul li { margin-bottom: 4px; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .timeline-col { background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.5rem; }
+  .timeline-col .qtr {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+    color: white; background: var(--steel);
+    display: inline-block; padding: 3px 10px; border-radius: 4px; margin-bottom: 1rem;
+  }
+  .timeline-col ul { padding-left: 1rem; font-size: 13px; color: #444; }
+  .timeline-col ul li { margin-bottom: 8px; }
+
+  /* CONTENT CALENDAR */
+  .cal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .cal-item {
+    background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.25rem;
+    border-left: 4px solid;
+  }
+  .cal-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: .5rem; }
+  .cal-item .meta { font-size: 11px; color: #888; margin-bottom: .5rem; }
+  .cal-item p { font-size: 13px; color: #555; }
+
+  /* RFP SECTION */
+  .rfp-hero {
+    background: linear-gradient(135deg, #0f2240, #1a3a5c);
+    border-radius: 12px; padding: 2.5rem; color: white; margin-bottom: 2rem;
+  }
+  .rfp-hero h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: .75rem; }
+  .rfp-hero p { color: #aab; font-size: 15px; }
+
+  .rfp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
+  .rfp-box {
+    background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.75rem;
+  }
+  .rfp-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem; }
+
+  /* REVENUE WATERFALL */
+  .rev-waterfall { display: flex; flex-direction: column; gap: .75rem; margin: 2rem 0; }
+  .rev-row {
+    display: flex; align-items: center; gap: 1.25rem; background: white;
+    border: 1px solid var(--mist); border-radius: 8px; padding: 1rem 1.25rem;
+  }
+  .rev-label { width: 200px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; }
+  .rev-track { flex: 1; background: var(--mist); border-radius: 4px; height: 20px; overflow: hidden; }
+  .rev-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px;
+    font-size: 11px; font-weight: 700; color: white; font-family: 'Syne', sans-serif; }
+  .rev-amount { width: 120px; text-align: right; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
+  .rev-range { font-size: 12px; color: #888; font-weight: 400; }
+
+  /* ALERTS */
+  .alert {
+    border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+    border-left: 4px solid; font-size: 14px;
+  }
+  .alert-gold { background: var(--highlight); border-color: var(--gold); }
+  .alert-red { background: var(--red-light); border-color: var(--accent); }
+  .alert-green { background: var(--green-light); border-color: var(--green); }
+  .alert-blue { background: var(--blue-light); border-color: var(--steel); }
+  .alert strong { font-weight: 600; }
+
+  /* PURSUIT CARD */
+  .pursuit-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin: 2rem 0; }
+  .pursuit-side { background: var(--ink); border-radius: 12px; padding: 2rem; color: white; }
+  .pursuit-side h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--gold); margin-bottom: 1rem; }
+  .pursuit-field { margin-bottom: 1.25rem; }
+  .pursuit-field label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #777; display: block; margin-bottom: 4px; }
+  .pursuit-field p { font-size: 14px; }
+  .pursuit-main { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pursuit-section {
+    background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.5rem;
+  }
+  .pursuit-section h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: .75rem;
+    display: flex; align-items: center; gap: .5rem; }
+
+  /* NURTURE SEQUENCE */
+  .nurture-track { display: flex; flex-direction: column; gap: .5rem; margin: 1.5rem 0; }
+  .nurture-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: white; border: 1px solid var(--mist); border-radius: 8px; padding: 1rem 1.25rem;
+  }
+  .nurture-day {
+    width: 60px; flex-shrink: 0;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 12px;
+    color: var(--accent); text-align: center; padding-top: 2px;
+  }
+  .nurture-channel {
+    width: 80px; flex-shrink: 0;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+    color: #888; padding-top: 4px;
+  }
+  .nurture-body h5 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; margin-bottom: 3px; }
+  .nurture-body p { font-size: 13px; color: #555; }
+
+  /* COMPETITIVE INTEL */
+  .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin: 2rem 0; }
+  .comp-card {
+    background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.5rem;
+    border-top: 4px solid;
+  }
+  .comp-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 1rem; }
+  .comp-strength { font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: .25rem; }
+  .comp-weak { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: .25rem; }
+  .comp-item { font-size: 13px; color: #555; margin-bottom: .35rem; padding-left: .75rem; position: relative; }
+  .comp-item::before { content: '→'; position: absolute; left: 0; color: #bbb; }
+
+  /* CONTENT PILLAR */
+  .pillar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 2rem 0; }
+  .pillar {
+    background: white; border: 1px solid var(--mist); border-radius: 10px; padding: 1.25rem;
+    border-top: 5px solid; text-align: center;
+  }
+  .pillar-icon { font-size: 2rem; margin-bottom: .5rem; }
+  .pillar h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; margin-bottom: .5rem; }
+  .pillar p { font-size: 11px; color: #777; }
+
+  /* RESOURCE BOX */
+  .resource-box {
+    background: white; border: 2px solid var(--steel); border-radius: 12px; padding: 2rem; margin: 1.5rem 0;
+  }
+  .resource-box .res-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .res-badge {
+    background: var(--steel); color: white;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .1em;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .res-star {
+    background: var(--gold); color: white;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .resource-box h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: .5rem; }
+  .resource-box .res-role { font-size: 13px; color: #888; }
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .res-col h5 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .07em; color: var(--steel); margin-bottom: .75rem; }
+  .res-col ul { padding-left: 1rem; font-size: 13px; color: #555; }
+  .res-col ul li { margin-bottom: 6px; }
+
+  /* MISC */
+  h2.section-title {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: .5rem;
+  }
+  h2.section-title::before { content: ''; display: block; width: 4px; height: 24px;
+    background: var(--accent); border-radius: 2px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .divider { border: none; border-top: 2px solid var(--mist); margin: 2.5rem 0; }
+  ul.bullets { padding-left: 1.25rem; }
+  ul.bullets li { margin-bottom: .5rem; font-size: 14px; color: #444; }
+  ul.bullets li strong { color: var(--ink); }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; background: var(--mist); color: #555;
+    margin: 2px;
+  }
+
+  /* STICKY TOTAL BAR */
+  .revenue-total {
+    background: var(--ink); color: white;
+    border-radius: 10px; padding: 1.25rem 1.75rem;
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 1.5rem 0 0;
+  }
+  .revenue-total .lbl { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+  .revenue-total .total-vals { display: flex; gap: 2rem; }
+  .revenue-total .tv { text-align: center; }
+  .revenue-total .tv .num { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; }
+  .revenue-total .tv .con { font-size: 11px; color: #888; }
+  .revenue-total .tv .num.gold { color: var(--gold); }
+  .revenue-total .tv .num.green { color: #4ecb8d; }
+
+  @media (max-width: 900px) {
+    .section-hero .container { grid-template-columns: 1fr; }
+    .market-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+    .pursuit-grid { grid-template-columns: 1fr; }
+    .rfp-grid { grid-template-columns: 1fr; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .res-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">VIDIZMO GTM</div>
+  <a href="#" class="active" onclick="show('overview',this)">Overview</a>
+  <a href="#" onclick="show('market',this)">Market Intel</a>
+  <a href="#" onclick="show('usecases',this)">Use Cases</a>
+  <a href="#" onclick="show('pursuit',this)">Pursuit Plan</a>
+  <a href="#" onclick="show('nurture',this)">Nurture Plan</a>
+  <a href="#" onclick="show('content',this)">Content Plan</a>
+  <a href="#" onclick="show('rfp',this)">RFP Resource</a>
+  <a href="#" onclick="show('revenue',this)">Revenue Model</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ OVERVIEW -->
+<section id="overview" class="active">
+  <div class="section-hero">
+    <div class="container">
+      <div>
+        <div class="hero-eyebrow">GTM Master Plan · Feb 2026</div>
+        <h1 class="hero-title">VIDIZMO<br><span>Revenue War Room</span></h1>
+        <p class="hero-desc">Complete go-to-market strategy across all four products, all target markets — with pursuit, nurturing, content and RFP plans built for a 21-person, AI-first organization targeting $5M+.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">$5M+</div>
+          <div class="lbl">Realistic Revenue Target</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div class="lbl">Revenue Streams Active</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">21</div>
+          <div class="lbl">Team Members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">12+</div>
+          <div class="lbl">Target Market Segments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 3rem;">
+    <div class="page-header">
+      <div class="eyebrow">Executive Summary</div>
+      <h1>Four Products. One Platform. One Strategy.</h1>
+      <p>VIDIZMO operates a multi-product, multi-market platform business. This plan coordinates all four revenue streams — Redactor, DEMS, EnterpriseTube, and Intelligence Hub — with a unified GTM motion, buying vehicle acceleration, and AI-first execution across an offshore-primary team.</p>
+    </div>
+
+    <h2 class="section-title">The Four Revenue Engines</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#fdecea;">🔴</div>
+          <div><div class="card-title">VIDIZMO Redactor</div><div class="card-sub">AI Redaction · Wedge Product</div></div>
+        </div>
+        <p style="font-size:13px;color:#555;margin-bottom:1rem;">Automated PII/PHI/PCI redaction from video, audio, images, documents. Standalone or bundled. Both transactional ($15–40K) and bulk compliance ($100–300K) deals.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="pill">GDPR</span><span class="pill">HIPAA</span><span class="pill">FOIA</span><span class="pill">CJIS</span><span class="pill">CCPA</span><span class="pill">PCI DSS</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#e8edf5;">🔵</div>
+          <div><div class="card-title">VIDIZMO DEMS</div><div class="card-sub">Digital Evidence Management · Platform</div></div>
+        </div>
+        <p style="font-size:13px;color:#555;margin-bottom:1rem;">IDC-recognized DEMS for law enforcement. Ingestion to release. Body cam, dashcam, CCTV, drone, call recordings. AI analytics, chain of custody, cross-agency sharing.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="pill">Law Enforcement</span><span class="pill">DA Offices</span><span class="pill">Courts</span><span class="pill">Corrections</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:#e8f5ef;">🟢</div>
+          <div><div class="card-title">VIDIZMO EnterpriseTube</div><div class="card-sub">Enterprise Video Platform · Gartner-Recognized</div></div>
+        </div>
+        <p style="font-size:13px;color:#555;margin-bottom:1rem;">AI-powered enterprise video for internal comms, training, L&D, knowledge management. On-prem, private cloud, SaaS. SSO, RBAC, SCORM, MS Teams/Zoom integration.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="pill">Healthcare</span><span class="pill">Finance</span><span class="pill">Government</span><span class="pill">Legal</span><span class="pill">Enterprise</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--highlight);">🟡</div>
+          <div><div class="card-title">Intelligence Hub</div><div class="card-sub">Agentic AI · New Launch · Option B GTM</div></div>
+        </div>
+        <p style="font-size:13px;color:#555;margin-bottom:1rem;">Multimodal agentic AI layer on VIDIZMO platform. Any LLM. On-prem or cloud. Natural language search, AI summaries, object/person detection, cross-case intelligence.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="pill">On-Premises AI</span><span class="pill">Any LLM</span><span class="pill">CJIS-Ready</span><span class="pill">Design Partners</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">The Land-and-Expand Motion</h2>
+    <div class="alert alert-gold">
+      <strong>Core Strategy:</strong> Redactor is the fastest entry point in every market. Once deployed, it creates a trusted beachhead that opens the door to DEMS (platform), Intelligence Hub (AI upsell), and EnterpriseTube (enterprise-wide). One $25K Redactor deal can become a $300K+ platform relationship within 18 months.
+    </div>
+    <div style="background:white;border:1px solid var(--mist);border-radius:10px;padding:2rem;margin:1.5rem 0;">
+      <div style="display:flex;align-items:center;gap:0;overflow-x:auto;">
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--red-light);border-radius:8px;min-width:140px;">
+          <div style="font-family:Syne,sans-serif;font-weight:800;font-size:13px;">🔴 REDACTOR</div>
+          <div style="font-size:11px;color:#888;margin-top:4px;">$15K–$300K<br>Wedge Entry</div>
+        </div>
+        <div style="padding:0 .75rem;color:#bbb;font-size:1.5rem;">→</div>
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--blue-light);border-radius:8px;min-width:140px;">
+          <div style="font-family:Syne,sans-serif;font-weight:800;font-size:13px;">🔵 DEMS</div>
+          <div style="font-size:11px;color:#888;margin-top:4px;">$80K–$300K<br>Platform</div>
+        </div>
+        <div style="padding:0 .75rem;color:#bbb;font-size:1.5rem;">→</div>
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--highlight);border-radius:8px;min-width:140px;">
+          <div style="font-family:Syne,sans-serif;font-weight:800;font-size:13px;">🟡 INTEL HUB</div>
+          <div style="font-size:11px;color:#888;margin-top:4px;">$50K–$200K<br>AI Upsell</div>
+        </div>
+        <div style="padding:0 .75rem;color:#bbb;font-size:1.5rem;">→</div>
+        <div style="text-align:center;padding:1rem 1.5rem;background:var(--green-light);border-radius:8px;min-width:140px;">
+          <div style="font-family:Syne,sans-serif;font-weight:800;font-size:13px;">🟢 ENT.TUBE</div>
+          <div style="font-size:11px;color:#888;margin-top:4px;">$20K–$150K<br>Enterprise</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Buying Vehicle Advantage</h2>
+    <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">🏛️ GSA MAS Schedule</div><p style="font-size:13px;color:#555;">Federal agencies buy direct. No competitive bid. Key for FBI, DHS, ATF, federal law enforcement.</p></div>
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">🤝 NASPO ValuePoint</div><p style="font-size:13px;color:#555;">Largest cooperative for state & local. Any participating state/county/municipality can buy directly.</p></div>
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">⚡ Sourcewell</div><p style="font-size:13px;color:#555;">50,000+ member agencies. Strong penetration in law enforcement, corrections, municipal govt.</p></div>
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">🔗 OMNIA Partners</div><p style="font-size:13px;color:#555;">Strong public safety penetration. Legacy National IPA contracts respected by procurement officers.</p></div>
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">📋 State Vehicles</div><p style="font-size:13px;color:#555;">TX DIR, CA CMAS, FL PRIDE, NY OGS. Each AM should know their state's preferred vehicle cold.</p></div>
+      <div class="card"><div class="card-title" style="margin-bottom:.5rem;">🏪 Carahsoft</div><p style="font-size:13px;color:#555;">Master aggregator. Thousands of VAR resellers. Getting on Carahsoft's roster is a force multiplier for all products.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ MARKET INTEL -->
+<section id="market">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Market Intelligence · Researched Feb 2026</div>
+      <h1>Total Addressable Market</h1>
+      <p>Live market data across all four VIDIZMO product verticals, sized by 2024 actuals and 2025–2033 forecasts. VIDIZMO operates in multiple high-growth markets simultaneously.</p>
+    </div>
+
+    <h2 class="section-title">Market Size by Product</h2>
+    <div class="market-grid">
+      <div class="market-box">
+        <div class="big">$585M</div>
+        <div class="cagr">↑ 12.7% CAGR</div>
+        <div class="label">Video Redaction Software<br>2024 Global Market</div>
+      </div>
+      <div class="market-box">
+        <div class="big">$8.6B</div>
+        <div class="cagr">↑ 12.1% CAGR</div>
+        <div class="label">Digital Evidence Management<br>2024 Global Market</div>
+      </div>
+      <div class="market-box">
+        <div class="big">$6.2B</div>
+        <div class="cagr">↑ 13.0% CAGR</div>
+        <div class="label">Enterprise Video Content<br>Management 2024</div>
+      </div>
+      <div class="market-box">
+        <div class="big">$19.9B</div>
+        <div class="cagr">↑ 10.4% CAGR</div>
+        <div class="label">Law Enforcement Software<br>2025 Global Market</div>
+      </div>
+    </div>
+
+    <div class="alert alert-green">
+      <strong>Combined TAM: $35B+</strong> — VIDIZMO uniquely addresses four overlapping high-growth markets simultaneously. No single competitor matches this multi-product footprint. North America represents ~40% of each market and is the dominant near-term opportunity.
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('mkt','redactor-mkt',this)">Redactor Market</button>
+      <button class="tab-btn" onclick="switchTab('mkt','dems-mkt',this)">DEMS Market</button>
+      <button class="tab-btn" onclick="switchTab('mkt','etube-mkt',this)">EnterpriseTube Market</button>
+      <button class="tab-btn" onclick="switchTab('mkt','ihub-mkt',this)">Intelligence Hub</button>
+    </div>
+
+    <div id="redactor-mkt" class="tab-content mkt active">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Video Redaction Market</h2>
+          <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>2024 Global Market Size</td><td><strong>$452–585M</strong></td></tr>
+            <tr><td>2033 Projected Size</td><td><strong>$1.5–1.7B</strong></td></tr>
+            <tr><td>CAGR 2025–2033</td><td><strong>12.7–17.9%</strong></td></tr>
+            <tr><td>North America Share (2024)</td><td><strong>~$197–240M (41%)</strong></td></tr>
+            <tr><td>Public Sector End-User Share</td><td><strong>57% of global revenue</strong></td></tr>
+            <tr><td>Police Records Redaction (2024)</td><td><strong>$412.8M · 13.2% CAGR</strong></td></tr>
+            <tr><td>Fastest Growing Segment</td><td>Cloud-based — 16.1% CAGR</td></tr>
+          </table>
+        </div>
+        <div>
+          <h2 class="section-title">Key Market Drivers</h2>
+          <ul class="bullets">
+            <li><strong>Body-worn camera mandates:</strong> 30+ states with active legislation creating immediate compliance demand</li>
+            <li><strong>FOIA request surge:</strong> Agencies drowning in public records requests requiring redaction</li>
+            <li><strong>GDPR / HIPAA / CCPA enforcement:</strong> Regulatory penalties creating urgency in commercial markets</li>
+            <li><strong>Surveillance infrastructure growth:</strong> Millions of new cameras generating redaction volume</li>
+            <li><strong>AI automation adoption:</strong> Organizations replacing costly manual redaction labor</li>
+            <li><strong>PCI DSS call recording compliance:</strong> Financial services and insurance facing legacy archive problems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="dems-mkt" class="tab-content mkt">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Digital Evidence Management Market</h2>
+          <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>2024 Global Market Size</td><td><strong>$8.45–8.63B</strong></td></tr>
+            <tr><td>2032 Projected Size</td><td><strong>$21.5–28.5B</strong></td></tr>
+            <tr><td>CAGR 2025–2035</td><td><strong>11.7–15.9%</strong></td></tr>
+            <tr><td>Fastest Growing Segment</td><td>AI-integrated DEMS (30%+ new deployments)</td></tr>
+            <tr><td>Cloud Adoption (2025)</td><td>40%+ public safety organizations</td></tr>
+            <tr><td>Americas Market 2025</td><td><strong>$5.4B → $9.7B by 2031</strong></td></tr>
+            <tr><td>VIDIZMO Recognition</td><td>IDC MarketScape Major Player</td></tr>
+          </table>
+        </div>
+        <div>
+          <h2 class="section-title">Key Growth Drivers</h2>
+          <ul class="bullets">
+            <li><strong>Body cam explosion:</strong> 75% of law enforcement agencies now use digital evidence</li>
+            <li><strong>22% cybercrime surge (2024):</strong> Direct influence on DEMS market size growth</li>
+            <li><strong>Brady disclosure requirements:</strong> DA offices mandated to share all evidence with defense</li>
+            <li><strong>Cross-agency collaboration:</strong> Multi-jurisdictional cases require shared evidence platforms</li>
+            <li><strong>Cloud migration pressure:</strong> Legacy on-prem systems being replaced at scale</li>
+            <li><strong>Expanding use cases:</strong> Corporate compliance, insurance claims, judicial audits</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="etube-mkt" class="tab-content mkt">
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Enterprise Video Content Management</h2>
+          <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>2024 Market Value</td><td><strong>$6.2B</strong></td></tr>
+            <tr><td>2033 Projected Size</td><td><strong>$18.7–35.9B</strong></td></tr>
+            <tr><td>CAGR 2025–2033</td><td><strong>9.1–13.0%</strong></td></tr>
+            <tr><td>Healthcare CAGR (fastest vertical)</td><td><strong>16.13%</strong></td></tr>
+            <tr><td>Video as % of Internet Traffic (2025)</td><td><strong>82%</strong></td></tr>
+            <tr><td>Organizations retain 65% more</td><td>via video vs text learning</td></tr>
+            <tr><td>VIDIZMO Recognition</td><td>Gartner Magic Quadrant Challenger</td></tr>
+          </table>
+        </div>
+        <div>
+          <h2 class="section-title">Top Buyer Use Cases</h2>
+          <ul class="bullets">
+            <li><strong>Healthcare:</strong> Telemedicine recording, staff training, patient education, HIPAA compliance</li>
+            <li><strong>Financial Services:</strong> Compliance training, call center recording, regulatory onboarding</li>
+            <li><strong>Government:</strong> Internal communications, public record meetings, citizen engagement</li>
+            <li><strong>Legal:</strong> CLE content management, client communication recordings, knowledge base</li>
+            <li><strong>Manufacturing:</strong> Technical training, safety certification, maintenance video libraries</li>
+            <li><strong>Education:</strong> Lecture capture, virtual campus, research dissemination</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="ihub-mkt" class="tab-content mkt">
+      <div class="alert alert-gold" style="margin-bottom:2rem;">
+        <strong>Intelligence Hub Market Context:</strong> Sits at the intersection of the AI Analytics market ($50B+ by 2030 at 37% CAGR) and the Agentic AI Enterprise market (nascent but growing 40%+ annually). VIDIZMO's on-premises deployment capability is the single most powerful differentiator — no cloud-dependent AI competitor can match it for CJIS and classified environments.
+      </div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Intelligence Hub Differentiators</h2>
+          <ul class="bullets">
+            <li><strong>Any LLM:</strong> Azure OpenAI, AWS Bedrock, Google Vertex, or custom — buyer keeps existing AI governance</li>
+            <li><strong>On-premises deployment:</strong> Unique in market — only option for agencies with CJIS, DoD, or classified data requirements</li>
+            <li><strong>Platform-native:</strong> Plugs directly into existing VIDIZMO base — no new data migration</li>
+            <li><strong>Multimodal:</strong> Video, audio, documents, images — not just text</li>
+            <li><strong>Agentic workflows:</strong> Automated investigation assistance, not just search</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="section-title">Target Design Partner Profiles</h2>
+          <ul class="bullets">
+            <li><strong>Progressive law enforcement agencies</strong> — CJIS-compliant, Chief pushing AI modernization</li>
+            <li><strong>Large DA offices</strong> — High evidence volume, case preparation AI use case</li>
+            <li><strong>Financial services compliance teams</strong> — Existing LLM standardization, regulatory AI demand</li>
+            <li><strong>Healthcare systems</strong> — Epic/Cerner shops already discussing AI governance</li>
+            <li><strong>Defense/SI partners</strong> — Booz Allen, Leidos — seeking on-prem AI for classified work</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ USE CASES -->
+<section id="usecases">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Extensive Use Case Research · All Products × All Markets</div>
+      <h1>Use Cases by Market & Product</h1>
+      <p>Researched, validated use cases for each VIDIZMO product across every target market. Use these as the foundation for AE talk tracks, content, and RFP technical sections.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('uc','uc-ps',this)">Public Safety</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-ins',this)">Insurance</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-hc',this)">Healthcare</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-fs',this)">Financial Services</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-legal',this)">Legal</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-gov',this)">Government/SLED</button>
+      <button class="tab-btn" onclick="switchTab('uc','uc-ent',this)">Enterprise</button>
+    </div>
+
+    <!-- PUBLIC SAFETY -->
+    <div id="uc-ps" class="tab-content uc active">
+      <h2 class="section-title">Public Safety — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Body-worn camera FOIA redaction</td>
+          <td>Agencies spend 40–120 hours/week manually redacting BWC footage. Legal liability for missed PII. Compliance deadlines missed.</td>
+          <td>Records Commander, Police Chief</td>
+          <td>$15K–$40K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>DA/Prosecutor discovery production</td>
+          <td>Brady disclosure requires redacting third-party identities from all shared footage. DA offices receive footage from every agency in jurisdiction.</td>
+          <td>DA / Deputy DA</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Jail/corrections surveillance redaction</td>
+          <td>High use-of-force incident rate. Court-ordered video productions. Grievance procedures requiring footage sharing.</td>
+          <td>Corrections Director, IT</td>
+          <td>$20K–$50K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Interview room & interrogation footage</td>
+          <td>Detective interview recordings shared with prosecutors contain bystander, victim, and confidential informant identities.</td>
+          <td>IT Director, Legal</td>
+          <td>$15K–$30K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>Centralized evidence management platform</td>
+          <td>Evidence scattered across USB drives, DVDs, siloed servers. Chain of custody gaps. Officers spending hours managing media.</td>
+          <td>IT Director, Chief</td>
+          <td>$80K–$250K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>Multi-agency evidence sharing</td>
+          <td>Task forces and joint investigations require secure cross-agency evidence sharing that legacy systems can't support.</td>
+          <td>Command Staff, IT</td>
+          <td>$150K–$400K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>Court/prosecutor evidence portal</td>
+          <td>Secure digital evidence submission to DA, defense, courts — replacing CD/DVD delivery that breaks chain of custody.</td>
+          <td>Records, IT, Prosecutor</td>
+          <td>$100K–$300K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>Natural language case evidence search</td>
+          <td>Detectives manually scrubbing through hours of footage. Intelligence Hub enables "find all footage with red pickup trucks at intersection X."</td>
+          <td>Investigations Commander</td>
+          <td>$50K–$150K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>Automated incident summary generation</td>
+          <td>Officers spending hours writing reports. AI summarizes footage into structured incident reports reducing admin burden.</td>
+          <td>Chief, IT Director</td>
+          <td>$40K–$120K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Law enforcement training video library</td>
+          <td>Agencies spending thousands on external training. Internal knowledge base for de-escalation, use-of-force, procedural training.</td>
+          <td>Training Commander, HR</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- INSURANCE -->
+    <div id="uc-ins" class="tab-content uc">
+      <h2 class="section-title">Insurance — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Call recording bulk compliance redaction</td>
+          <td>Insurers hold years of archived call recordings with PCI/PII data. Regulatory mandates require redaction before retention or sharing. 1,000 hrs = 125 manual workdays.</td>
+          <td>Chief Compliance Officer, Legal</td>
+          <td>$100K–$300K project</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Claims video & dashcam redaction</td>
+          <td>Claimant faces, bystander license plates, home addresses in property footage must be redacted before sharing with external adjusters or courts.</td>
+          <td>VP Claims, Legal</td>
+          <td>$30K–$80K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Underwriting document redaction</td>
+          <td>Medical records, application forms with PHI must be redacted before reinsurance sharing or regulatory submission.</td>
+          <td>Underwriting, Compliance</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>SIU investigation footage redaction</td>
+          <td>Fraud investigation surveillance footage contains identities of uninvolved third parties. Cannot be shared with external parties unredacted.</td>
+          <td>SIU Director, Legal</td>
+          <td>$25K–$70K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>Video claims management platform</td>
+          <td>Centralized management of proof-of-loss videos, claimant interviews, inspection footage, and supporting documentation.</td>
+          <td>VP Claims, CTO</td>
+          <td>$80K–$200K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Agent & adjuster training platform</td>
+          <td>Distributed agent network needs consistent compliance training, product knowledge, anti-fraud education.</td>
+          <td>L&D Director, Compliance</td>
+          <td>$30K–$100K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>AI-powered fraud pattern detection</td>
+          <td>Analyze claimant interview recordings and investigation footage for behavioral anomalies and inconsistencies at scale.</td>
+          <td>SIU Director, CTO</td>
+          <td>$60K–$180K</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- HEALTHCARE -->
+    <div id="uc-hc" class="tab-content uc">
+      <h2 class="section-title">Healthcare — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>PHI redaction from patient videos</td>
+          <td>Procedure recordings, patient interview videos, therapy sessions must have PHI redacted before sharing for research, training, or litigation. 61 HHS-reported incidents in Jan 2024 alone.</td>
+          <td>Risk Management, Legal, CISO</td>
+          <td>$30K–$80K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Security incident footage redaction</td>
+          <td>Hospital security cameras capture patients in sensitive situations. HIPAA requires redaction before any disclosure.</td>
+          <td>Security Director, Compliance</td>
+          <td>$20K–$50K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Medical training video de-identification</td>
+          <td>Grand rounds, surgical procedure recordings for medical education must have patient identifiers removed before broadcast.</td>
+          <td>CME Director, Education</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>HIPAA-compliant video platform</td>
+          <td>Staff training, grand rounds, physician education, CME content — all requiring HIPAA-compliant hosting with RBAC and audit trails.</td>
+          <td>L&D Director, CIO</td>
+          <td>$40K–$150K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Telehealth session library management</td>
+          <td>Managing recorded telemedicine sessions securely with patient access controls and retention policies.</td>
+          <td>CIO, CISO</td>
+          <td>$50K–$120K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>Clinical documentation AI assistance</td>
+          <td>Physicians spending 40%+ of time on documentation. AI summarizes patient interaction recordings into clinical notes.</td>
+          <td>CMIO, CMO</td>
+          <td>$80K–$250K</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- FINANCIAL SERVICES -->
+    <div id="uc-fs" class="tab-content uc">
+      <h2 class="section-title">Financial Services — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>PCI DSS call recording compliance</td>
+          <td>Contact centers recording card-present transactions must redact PAN data from call archives. Massive legacy archives requiring bulk project redaction.</td>
+          <td>Chief Compliance Officer, CISO</td>
+          <td>$100K–$300K bulk</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Branch security footage redaction</td>
+          <td>ATM fraud footage, robbery investigations, regulatory compliance requests require redacting customer identities.</td>
+          <td>Security, Legal, Compliance</td>
+          <td>$25K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Regulatory submission redaction</td>
+          <td>CFPB, SEC, FINRA investigations require submitting call recordings with customer PII redacted.</td>
+          <td>General Counsel, Compliance</td>
+          <td>$30K–$80K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Compliance training & certification</td>
+          <td>AML, KYC, BSA training for thousands of employees across distributed branches. Video-based with quiz and completion tracking.</td>
+          <td>Chief Compliance Officer, L&D</td>
+          <td>$40K–$120K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>AI compliance monitoring</td>
+          <td>Automated analysis of call recordings for compliance red lines, prohibited language, regulatory violations — replacing manual QA sampling.</td>
+          <td>Chief Compliance Officer, CRO</td>
+          <td>$80K–$200K</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- LEGAL -->
+    <div id="uc-legal" class="tab-content uc">
+      <h2 class="section-title">Legal — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Litigation video discovery redaction</td>
+          <td>Am Law 200 firms managing video evidence for personal injury, civil rights, employment cases. Paralegals spending hundreds of hours on manual redaction before discovery production.</td>
+          <td>Litigation Partner, Legal Ops</td>
+          <td>$30K–$80K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Juvenile / child protection interview redaction</td>
+          <td>Public defenders and DA offices handling child welfare cases — minor identities must be protected in all shared recordings.</td>
+          <td>DA Office, Public Defender</td>
+          <td>$20K–$50K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>Court exhibit video management</td>
+          <td>Courts receiving digital evidence submissions digitally. Manage, tag, and present video evidence securely during proceedings.</td>
+          <td>Court Clerk, IT</td>
+          <td>$60K–$200K</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>CLE & attorney training platform</td>
+          <td>Law firms managing CLE content, partner training, internal knowledge — White & Case, Kirkland-type use cases requiring access control and CPD tracking.</td>
+          <td>L&D Director, Knowledge Mgmt</td>
+          <td>$30K–$100K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>Deposition & interview AI analysis</td>
+          <td>AI-powered analysis of deposition recordings for key statements, fact consistency, and automated transcript generation with timestamp precision.</td>
+          <td>Litigation Partner, Legal Ops</td>
+          <td>$50K–$150K</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- GOVERNMENT/SLED -->
+    <div id="uc-gov" class="tab-content uc">
+      <h2 class="section-title">Government / SLED — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>FOIA/DSAR request processing</td>
+          <td>City, county, and state agencies buried in public records requests for surveillance footage, meeting recordings, incident videos. Manual redaction backlogs stretch months.</td>
+          <td>City Clerk, Records Officer</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>City council & public meeting footage</td>
+          <td>Government meetings recorded for transparency must have executive session, attorney-client privileged portions redacted before public release.</td>
+          <td>City Clerk, IT</td>
+          <td>$15K–$35K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Child Protective Services interview redaction</td>
+          <td>DCFS agencies recording child interviews and family assessment videos with minor and victim identities requiring protection before any sharing.</td>
+          <td>DCFS Director, Compliance</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Government internal communications platform</td>
+          <td>State and local agencies need secure internal video for staff training, all-hands broadcasts, public-facing citizen engagement. Azure Gov cloud compatible.</td>
+          <td>CIO, Communications Director</td>
+          <td>$30K–$100K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Campus police & transit authority training</td>
+          <td>University PDs, transit authority police outside state procurement vehicles — buy independently, faster cycles, underserved by major vendors.</td>
+          <td>Police Chief, HR</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-blue">DEMS</span></td>
+          <td>State police / highway patrol DEMS</td>
+          <td>Dashcam and body cam at statewide scale. Framework contracts serving all troop stations from a single deployment.</td>
+          <td>IT Director, State CIO</td>
+          <td>$200K–$500K</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div id="uc-ent" class="tab-content uc">
+      <h2 class="section-title">Enterprise / Commercial — Use Cases Across All Products</h2>
+      <table>
+        <tr><th style="width:15%">Product</th><th style="width:25%">Use Case</th><th style="width:30%">Pain Solved</th><th style="width:15%">Buyer</th><th style="width:15%">Deal Size</th></tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Fleet dashcam & incident footage</td>
+          <td>Logistics, transportation, delivery companies with in-vehicle cameras. Redact passenger faces and license plates before sharing with insurance or legal.</td>
+          <td>Risk Manager, Legal, Fleet Ops</td>
+          <td>$25K–$80K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>HR workplace investigation footage</td>
+          <td>Internal investigation recordings before EEOC submission or litigation production. Must redact uninvolved employee identities.</td>
+          <td>CHRO, Legal, Compliance</td>
+          <td>$20K–$60K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-red">Redactor</span></td>
+          <td>Retail loss prevention footage</td>
+          <td>Chains with 200+ locations. Slip-and-fall litigation, insurance claims, HR investigations require redacted footage.</td>
+          <td>Loss Prevention Director, Legal</td>
+          <td>$30K–$100K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Global enterprise training & L&D</td>
+          <td>Fortune 500 replacing Panopto/Brightcove with more secure, on-prem friendly alternative. Corporate communications, executive broadcasts, product training.</td>
+          <td>CHRO, L&D Director, IT</td>
+          <td>$50K–$200K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green">Ent.Tube</span></td>
+          <td>Media & broadcast content library</td>
+          <td>News organizations, documentary producers managing large video archives. Search, tag, share internally before publication.</td>
+          <td>Head of Content, IT</td>
+          <td>$40K–$120K/yr</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-gold">Intel Hub</span></td>
+          <td>Corporate knowledge intelligence</td>
+          <td>Enterprise knowledge management — natural language search across years of meeting recordings, training content, and documentation.</td>
+          <td>CKO, IT, CHRO</td>
+          <td>$80K–$300K</td>
+        </tr>
+      </table>
+    </div>
+
+    <h2 class="section-title">Competitive Landscape</h2>
+    <div class="comp-grid">
+      <div class="comp-card" style="border-color:var(--accent);">
+        <h4>Axon Enterprise</h4>
+        <div class="comp-strength">Strengths:</div>
+        <div class="comp-item">Dominant body cam installed base</div>
+        <div class="comp-item">Strong brand trust in law enforcement</div>
+        <div class="comp-item">Vertically integrated hardware + software</div>
+        <div class="comp-weak">Weaknesses (VIDIZMO wins):</div>
+        <div class="comp-item">Closed ecosystem — can't integrate external systems</div>
+        <div class="comp-item">Redaction tool widely criticized for accuracy</div>
+        <div class="comp-item">Cloud-only — CJIS agencies can't fully comply</div>
+        <div class="comp-item">No EnterpriseTube or Intelligence Hub equivalent</div>
+      </div>
+      <div class="comp-card" style="border-color:var(--steel);">
+        <h4>Motorola Solutions</h4>
+        <div class="comp-strength">Strengths:</div>
+        <div class="comp-item">Massive SI partner network</div>
+        <div class="comp-item">CAD/RMS integration depth</div>
+        <div class="comp-item">Strong federal relationships</div>
+        <div class="comp-weak">Weaknesses (VIDIZMO wins):</div>
+        <div class="comp-item">DEMS is secondary to hardware revenue</div>
+        <div class="comp-item">Partner network = VIDIZMO partnership opportunity</div>
+        <div class="comp-item">No standalone redaction or EnterpriseTube equivalent</div>
+      </div>
+      <div class="comp-card" style="border-color:var(--green);">
+        <h4>Veritone / NICE</h4>
+        <div class="comp-strength">Strengths:</div>
+        <div class="comp-item">Strong AI narrative in commercial market</div>
+        <div class="comp-item">NICE dominates contact center recording</div>
+        <div class="comp-item">Veritone iDEMS has public safety traction</div>
+        <div class="comp-weak">Weaknesses (VIDIZMO wins):</div>
+        <div class="comp-item">Cloud-dependent AI architectures</div>
+        <div class="comp-item">Separate products — no integrated platform</div>
+        <div class="comp-item">Less flexible LLM strategy than Intelligence Hub</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ PURSUIT PLAN -->
+<section id="pursuit">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Pursuit Account Plan · Template for All Segments</div>
+      <h1>Pursuit Account Plan Framework</h1>
+      <p>A structured pursuit plan for each priority account type. AEs complete this template for every Tier 1 and Tier 2 target. Each plan drives the deal from first contact to signed contract using a disciplined, research-driven approach.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('pur','pur-ps',this)">Public Safety Pursuit</button>
+      <button class="tab-btn" onclick="switchTab('pur','pur-com',this)">Commercial Pursuit</button>
+      <button class="tab-btn" onclick="switchTab('pur','pur-bulk',this)">Bulk Compliance Pursuit</button>
+      <button class="tab-btn" onclick="switchTab('pur','pur-ihub',this)">Intelligence Hub Pursuit</button>
+    </div>
+
+    <!-- PUBLIC SAFETY PURSUIT -->
+    <div id="pur-ps" class="tab-content pur active">
+      <div class="pursuit-grid">
+        <div class="pursuit-side">
+          <h3>Account Profile</h3>
+          <div class="pursuit-field">
+            <label>Account Type (Example)</label>
+            <p>Mid-Size Police Department<br>150–400 Officers</p>
+          </div>
+          <div class="pursuit-field">
+            <label>Target Revenue Range</label>
+            <p>Redactor: $20–35K/yr<br>DEMS (expansion): $120–250K</p>
+          </div>
+          <div class="pursuit-field">
+            <label>Procurement Vehicle</label>
+            <p>Sourcewell · NASPO ValuePoint<br>State cooperative (varies)</p>
+          </div>
+          <div class="pursuit-field">
+            <label>Sales Cycle</label>
+            <p>3–8 weeks (Redactor w/ buying vehicle)<br>3–9 months (DEMS)</p>
+          </div>
+          <div class="pursuit-field">
+            <label>Primary Win Probability Factors</label>
+            <p>Buying vehicle available · CJIS compliance · Demo accuracy · Reference customer in same state</p>
+          </div>
+        </div>
+        <div class="pursuit-main">
+          <div class="pursuit-section">
+            <h4>📌 Phase 1: Pre-Engagement Research (Week 1)</h4>
+            <ul class="bullets">
+              <li><strong>Claude AI task:</strong> Research agency's body cam vendor, size, recent FOIA litigation, city council budget discussions, and local body cam mandate status</li>
+              <li><strong>Identify key stakeholders:</strong> Police Chief, IT Director, Records Commander, City Clerk</li>
+              <li><strong>Check buying vehicles:</strong> Confirm which cooperative purchasing contracts agency is enrolled in (call procurement office)</li>
+              <li><strong>Competitive intel:</strong> What redaction solution (if any) are they currently using? Axon's built-in? Manual?</li>
+              <li><strong>Budget cycle:</strong> When is their fiscal year? City council budget hearings scheduled?</li>
+            </ul>
+          </div>
+          <div class="pursuit-section">
+            <h4>📌 Phase 2: First Contact & Discovery (Week 2–3)</h4>
+            <ul class="bullets">
+              <li><strong>Opening message (buying vehicle angle):</strong> "VIDIZMO is available on your existing Sourcewell contract — your agency can deploy AI redaction in weeks, not months, with no competitive bid required. Three agencies in your region just did this. Can I show you how?"</li>
+              <li><strong>Discovery call goals:</strong> Volume of BWC footage per week, current redaction workflow, FOIA request volume, compliance deadline pressure, IT architecture</li>
+              <li><strong>Industry Lead involvement:</strong> Book a 30-min follow-up call with Public Safety Industry Lead to establish credibility with command staff</li>
+              <li><strong>POC commitment:</strong> Offer 7-day free trial with their actual footage — "Let us redact 50 of your videos for free"</li>
+            </ul>
+          </div>
+          <div class="pursuit-section">
+            <h4>📌 Phase 3: Demo & POC (Week 3–5)</h4>
+            <ul class="bullets">
+              <li><strong>Demo structure:</strong> Start with their exact video type (BWC, dashcam, interview). Show auto-redaction accuracy. Show time comparison (manual vs AI). Show CJIS-compliant deployment options. Show chain of custody audit trail.</li>
+              <li><strong>POC KPIs to capture:</strong> Time saved per video, accuracy rate, redaction categories (faces, plates, bystanders)</li>
+              <li><strong>Plant DEMS seed:</strong> "We also help agencies manage all of this evidence centrally — can I show you that platform while we're here?"</li>
+              <li><strong>Reference customers:</strong> Connect to a peer agency in a nearby city who uses VIDIZMO (Industry Lead curates this list)</li>
+            </ul>
+          </div>
+          <div class="pursuit-section">
+            <h4>📌 Phase 4: Proposal & Procurement Navigation (Week 5–8)</h4>
+            <ul class="bullets">
+              <li><strong>Proposal format:</strong> One-page executive summary (Chief) + technical spec sheet (IT) + procurement guide (Procurement officer)</li>
+              <li><strong>Buying vehicle guide:</strong> Include step-by-step "How to buy VIDIZMO from Sourcewell" specific to their state</li>
+              <li><strong>Pricing options:</strong> Annual subscription vs. 3-year with discount. Include optional DEMS tier at bottom of proposal.</li>
+              <li><strong>Approval path mapping:</strong> Who needs to sign? Chief → City Manager → Procurement → PO? Map every step and put timelines on each.</li>
+              <li><strong>RFP risk mitigation:</strong> If they need to issue an RFP, engage RFP Coordinator immediately. Provide RFP language templates based on VIDIZMO's existing library.</li>
+            </ul>
+          </div>
+          <div class="pursuit-section">
+            <h4>📌 Phase 5: Close & Expansion Trigger (Week 8–12)</h4>
+            <ul class="bullets">
+              <li><strong>Close trigger:</strong> POC results + reference call + procurement guide = verbal commitment</li>
+              <li><strong>Expansion trigger (Day 60 post-deployment):</strong> Schedule DEMS discovery call. "You're managing redaction beautifully now — let me show you how three agencies eliminated their evidence siloes next."</li>
+              <li><strong>Intelligence Hub introduction (Month 4–6):</strong> "We have an AI layer being piloted with agencies right now — you're exactly the right profile for a design partner seat."</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Buyer Personas — Public Safety</h2>
+      <div class="personas">
+        <div class="persona">
+          <h4>Police Chief / Sheriff</h4>
+          <div class="role">Executive Sponsor · Final Approver</div>
+          <ul>
+            <li>Cares about: liability reduction, community trust, compliance</li>
+            <li>Pain: FOIA lawsuits, use-of-force scrutiny, budget pressure</li>
+            <li>Message: "Protect your department's reputation and reduce overtime"</li>
+            <li>Touch: Industry Lead on key call</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>IT Director / CIO</h4>
+          <div class="role">Technical Evaluator</div>
+          <ul>
+            <li>Cares about: CJIS compliance, on-prem options, integration</li>
+            <li>Pain: Managing multiple evidence vendors, storage costs</li>
+            <li>Message: "On-prem or private cloud. CJIS-compliant. API-ready."</li>
+            <li>Touch: SE/Pre-sales demo</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Records Commander</h4>
+          <div class="role">Daily User · Internal Champion</div>
+          <ul>
+            <li>Cares about: workflow time savings, FOIA deadlines</li>
+            <li>Pain: Weeks-long redaction backlogs, overtime, errors</li>
+            <li>Message: "Redact 90% faster. Meet every deadline."</li>
+            <li>Touch: POC on their own footage</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Prosecutor / DA</h4>
+          <div class="role">High-Value Separate Buyer</div>
+          <ul>
+            <li>Cares about: Brady compliance, discovery speed, accuracy</li>
+            <li>Pain: Receiving unredacted footage from 10+ agencies</li>
+            <li>Message: "Receive, redact, and produce in days, not weeks"</li>
+            <li>Touch: Separate dedicated outreach track</li>
+          </ul>
+        </div>
+        <div class="persona">
+          <h4>Procurement Officer</h4>
+          <div class="role">Process Owner · Gatekeeper</div>
+          <ul>
+            <li>Cares about: Compliance with purchasing rules, contract vehicles</li>
+            <li>Pain: Vendors that don't understand procurement</li>
+            <li>Message: "We're on Sourcewell/NASPO — here's your purchase guide"</li>
+            <li>Touch: Procurement guide document</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCIAL PURSUIT -->
+    <div id="pur-com" class="tab-content pur">
+      <h2 class="section-title">Commercial Pursuit Plan — EnterpriseTube</h2>
+      <div class="two-col">
+        <div>
+          <div class="pursuit-section">
+            <h4>🎯 Target Profile</h4>
+            <ul class="bullets">
+              <li><strong>Size:</strong> 1,000–50,000 employees</li>
+              <li><strong>Verticals:</strong> Healthcare, BFSI, Legal, Manufacturing, Energy</li>
+              <li><strong>Trigger:</strong> Replacing Panopto, Microsoft Stream, or manual video workflow</li>
+              <li><strong>Buyer:</strong> L&D Director, CIO, CHRO, Head of Internal Comms</li>
+              <li><strong>Deal size:</strong> $40K–$200K/yr</li>
+            </ul>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>🔍 Phase 1: Research & Trigger Identification</h4>
+            <ul class="bullets">
+              <li>Search for Microsoft Stream migration announcements — Microsoft deprecating Stream Classic creates active displacement opportunity</li>
+              <li>Check if company is in regulated industry (HIPAA, SOX, ITAR) — security-first angle</li>
+              <li>Identify training department LinkedIn signals — L&D Director activity, job postings for "instructional designer"</li>
+              <li><strong>Claude AI task:</strong> Compile company profile, recent news, L&D strategy signals, tech stack, competitors</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="pursuit-section">
+            <h4>📋 Phase 2: Outreach & Discovery</h4>
+            <ul class="bullets">
+              <li><strong>Hook:</strong> "70% of enterprises will replace their current enterprise video platform by 2026 as Microsoft Stream Classic sunsets. Are you planning your migration?"</li>
+              <li><strong>Discovery questions:</strong> What platform are you using today? Where do training videos live? How do you manage access control? What's your HIPAA/compliance posture for video?</li>
+              <li><strong>Demo trigger:</strong> Any answer involving "scattered" storage, "manual" access control, or "compliance concern" = strong demo candidate</li>
+            </ul>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>🏆 Phase 3: Demo → Close</h4>
+            <ul class="bullets">
+              <li>Show AI search across their content type (upload sample video, demo transcription + search in 60 seconds)</li>
+              <li>Show deployment flexibility (SaaS vs private cloud vs on-prem) — critical for regulated buyers</li>
+              <li>Show RBAC + SSO + LMS integration — IT Director approval</li>
+              <li>Show ROI: X hours saved per week at their content volume</li>
+              <li>Free trial → IT pilot → departmental rollout → enterprise license</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BULK COMPLIANCE PURSUIT -->
+    <div id="pur-bulk" class="tab-content pur">
+      <div class="alert alert-red" style="margin-bottom:2rem;">
+        <strong>Highest Near-Term Revenue Opportunity:</strong> Bulk compliance deals ($100K–$300K) require the least headcount to close, have external urgency (regulatory deadlines), and close faster than platform deals. Two or three wins here can account for 15–20% of annual revenue target.
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="pursuit-section">
+            <h4>🎯 Ideal Bulk Compliance Profile</h4>
+            <ul class="bullets">
+              <li><strong>Industry:</strong> Insurance, Financial Services, Healthcare, Contact Centers, Government</li>
+              <li><strong>Trigger:</strong> Regulatory deadline (PCI DSS, HIPAA, GDPR audit, state privacy law)</li>
+              <li><strong>Volume:</strong> 10,000+ call recordings or hours of footage requiring redaction</li>
+              <li><strong>Budget holder:</strong> CCO, General Counsel, VP Risk</li>
+              <li><strong>Deal size:</strong> $100K–$300K one-time + potential recurring SaaS</li>
+              <li><strong>Timeline:</strong> Fast — external deadline creates urgency</li>
+            </ul>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>📋 Scoping Template</h4>
+            <ul class="bullets">
+              <li>Total volume of recordings (hours or file count)</li>
+              <li>File formats and storage locations</li>
+              <li>Compliance regulation triggering redaction</li>
+              <li>Deadline for compliance certification</li>
+              <li>PII types requiring redaction (voice, names, card numbers)</li>
+              <li>Post-project ongoing volume estimate</li>
+              <li>Deployment preference (cloud, on-prem, hybrid)</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="pursuit-section">
+            <h4>💬 Opening Message — Bulk Compliance</h4>
+            <div style="background:var(--highlight);border-radius:8px;padding:1rem;font-size:14px;line-height:1.6;">
+              "Your industry's call recording compliance deadline is approaching. Organizations like yours are sitting on thousands of hours of archived recordings that contain PCI/PII data — and manual redaction at that scale isn't possible. VIDIZMO has completed bulk redaction projects for [comparable company type] processing [X] hours of recordings in [Y] weeks. Can I show you how this works and run a free estimate on your archive?"
+            </div>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>🔁 From Project to Recurring</h4>
+            <ul class="bullets">
+              <li>After bulk project closes: "What's your ongoing monthly recording volume?"</li>
+              <li>Propose a recurring SaaS subscription for ongoing compliance monitoring</li>
+              <li>Introduce Intelligence Hub for automated compliance monitoring as a premium tier</li>
+              <li>Target: $100–300K bulk project → $30–80K/yr recurring subscription</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTELLIGENCE HUB PURSUIT -->
+    <div id="pur-ihub" class="tab-content pur">
+      <div class="alert alert-gold" style="margin-bottom:2rem;">
+        <strong>Intelligence Hub GTM = Option B:</strong> Commercial Lead closes all Intelligence Hub deals. AMs can introduce it, receive credit, but cannot independently close without CL or Industry Lead approval. Public safety IHub gated through PS Industry Lead sign-off only.
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="pursuit-section">
+            <h4>🎯 Design Partner Target Profile (First 6 Months)</h4>
+            <ul class="bullets">
+              <li>Already a VIDIZMO customer (Redactor or DEMS deployed)</li>
+              <li>Progressive technology leadership (CIO pushing AI agenda)</li>
+              <li>Willing to provide product feedback and attend monthly calls</li>
+              <li>Will sign a co-development / design partner agreement</li>
+              <li>Will commit to a public case study at 6 months</li>
+              <li>Target: 3–5 design partners (1 public safety, 2 commercial)</li>
+            </ul>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>📋 Design Partner Conversation</h4>
+            <ul class="bullets">
+              <li>"We're inviting 5 organizations to be founding design partners on our AI intelligence layer. You'd get early access at significantly reduced pricing, direct input into the roadmap, and your team would be the first to use capabilities your competitors don't have yet. Is that a conversation worth having?"</li>
+              <li>Position: Not "we have a product" but "we're building this with you"</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="pursuit-section">
+            <h4>🔑 Key Differentiator to Lead With</h4>
+            <ul class="bullets">
+              <li><strong>On-premises AI:</strong> "No other AI solution in this space can be fully deployed on your infrastructure, inside your CJIS boundary, with your own LLM. Every competitor requires cloud access to their AI infrastructure."</li>
+              <li><strong>Any LLM flexibility:</strong> "You've already standardized on Azure OpenAI/AWS Bedrock. Intelligence Hub works with your existing AI governance, model, and vendor relationship. No new AI contract."</li>
+              <li><strong>Platform-native:</strong> "This isn't a new system. It activates AI on top of evidence and content you already manage in VIDIZMO."</li>
+            </ul>
+          </div>
+          <div class="pursuit-section" style="margin-top:1rem;">
+            <h4>⚠️ Risk Guardrails</h4>
+            <ul class="bullets">
+              <li>Never promise specific AI accuracy rates — let the POC speak</li>
+              <li>Public safety AMs: always escalate AI conversations to Industry Lead</li>
+              <li>Reference VIDIZMO's Microsoft Solutions Partner status (Data & AI) as credibility marker</li>
+              <li>Do not introduce IHub to agencies in states with active AI use restriction legislation without PS Industry Lead approval</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ NURTURE PLAN -->
+<section id="nurture">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Nurturing Plan · Multi-Channel Engagement Sequences</div>
+      <h1>Prospect Nurturing Plan</h1>
+      <p>Structured engagement sequences for each buyer type and deal stage. Designed for a Pakistan-based team using AI-assisted outreach, with a specific sequence per product line and persona. All sequences leverage VIDIZMO's government buying vehicles and content assets.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('nur','nur-ps',this)">Public Safety (90-Day)</button>
+      <button class="tab-btn" onclick="switchTab('nur','nur-com',this)">Commercial (60-Day)</button>
+      <button class="tab-btn" onclick="switchTab('nur','nur-bulk',this)">Bulk Compliance (30-Day)</button>
+      <button class="tab-btn" onclick="switchTab('nur','nur-expand',this)">Expansion (Post-Sale)</button>
+    </div>
+
+    <!-- PUBLIC SAFETY NURTURE -->
+    <div id="nur-ps" class="tab-content nur active">
+      <h2 class="section-title">Public Safety Cold Prospect → Demo (90-Day Sequence)</h2>
+      <div class="alert alert-blue">
+        <strong>Cadence owner:</strong> SDR (outreach) + AE (discovery/demo) + PS Industry Lead (credibility calls). Use Claude AI to personalize every outreach with agency-specific research. Goal: 1 meeting per 20 outbound contacts.
+      </div>
+      <div class="nurture-track">
+        <div class="nurture-item">
+          <div class="nurture-day">Day 1</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Buying Vehicle Open — "No RFP Needed"</h5>
+            <p>Personalized to agency's state + cooperative vehicle. Subject: "[Agency Name] can deploy AI redaction in weeks, not months." Highlight buying vehicle, include link to "How [State] agencies use Sourcewell for redaction software."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 3</div>
+          <div class="nurture-channel">LinkedIn</div>
+          <div class="nurture-body">
+            <h5>Connection Request — Records Commander or IT Director</h5>
+            <p>Short, personalized note: "Helping [State] law enforcement agencies automate FOIA redaction. Connected with [Peer Chief Name] last month — thought this might be relevant."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 7</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Case Study — Peer Agency in Same State/Region</h5>
+            <p>"How [Comparable PD] reduced FOIA processing time by 87% using AI redaction available on their Sourcewell contract." If no exact match, use closest available reference.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 10</div>
+          <div class="nurture-channel">Phone</div>
+          <div class="nurture-body">
+            <h5>First Call Attempt — Records / IT</h5>
+            <p>Voicemail script: "Calling about how agencies in [State] are using a Sourcewell-listed solution to process FOIA requests 90% faster — specifically without an RFP. Wanted to see if a 15-minute call made sense."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 14</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Body Cam Mandate Compliance Alert</h5>
+            <p>Share current state of [their state]'s body cam legislation and FOIA disclosure timelines. Position as intelligence, not sales pitch. Offer free 1-page compliance assessment specific to their agency size.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 21</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Free Trial Offer — "Redact 50 Videos Free"</h5>
+            <p>Low-friction offer: "Let us redact 50 of your actual body cam videos at no cost. You keep the results either way. Takes 30 minutes to set up."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 28</div>
+          <div class="nurture-channel">Phone</div>
+          <div class="nurture-body">
+            <h5>Second Call Attempt — Chief or Deputy</h5>
+            <p>Escalate to Chief or Deputy Chief. Reference buying vehicle. Reference peer agency. Offer the free trial or a 15-min video demo.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 45</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>IACP / Regional Conference Touchpoint</h5>
+            <p>If IACP or regional conference upcoming, invite to VIDIZMO booth or virtual session. Reference Industry Lead as the person they'd be meeting: "[Name], former [Chief/Director], will be presenting."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 60</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Intelligence Hub Teaser — "What AI Means for Evidence"</h5>
+            <p>Educational content: "Beyond redaction: How progressive agencies are using AI to search 1,000 hours of footage in seconds." Position as forward-looking, not sales pitch.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 90</div>
+          <div class="nurture-channel">Email + Phone</div>
+          <div class="nurture-body">
+            <h5>Final Outreach — Breakup or Reconnect</h5>
+            <p>"This will be my last outreach for now — but wanted to leave the door open if [Agency] ever revisits video redaction or evidence management. Happy to reconnect whenever timing works." Move to long-term drip list (quarterly touchpoints).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMERCIAL NURTURE -->
+    <div id="nur-com" class="tab-content nur">
+      <h2 class="section-title">Commercial (EnterpriseTube) Prospect Sequence — 60-Day</h2>
+      <div class="nurture-track">
+        <div class="nurture-item">
+          <div class="nurture-day">Day 1</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Stream Migration / Platform Displacement Open</h5>
+            <p>"82% of internet traffic is now video. Yet most enterprise video platforms haven't kept pace with AI, compliance, and security demands. [Company] may be approaching a migration moment — wanted to share how peers in [their industry] handled this."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 4</div>
+          <div class="nurture-channel">LinkedIn</div>
+          <div class="nurture-body">
+            <h5>L&D Director / CHRO Connection</h5>
+            <p>"Following your work in enterprise learning at [Company]. Video-based training is producing 65% better retention — curious how you're approaching this at scale."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 8</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Industry-Specific Use Case — With Proof</h5>
+            <p>Healthcare → "How [Hospital System] secured 50,000 hours of training video with HIPAA compliance." Finance → "How [Bank] automated compliance training tracking across 10,000 employees."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 14</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Free Trial Invitation</h5>
+            <p>"7-day free trial of EnterpriseTube — no credit card, no setup fee, full access. Upload your existing training content and see AI search, automatic transcription, and access control in 60 minutes."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 21</div>
+          <div class="nurture-channel">Phone + Email</div>
+          <div class="nurture-body">
+            <h5>First Call Attempt — Demo Request</h5>
+            <p>Reference free trial. Offer 30-min personalized demo with their content type uploaded. Ask one qualifying question in voicemail: "How many training videos does your team manage today?"</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 35</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>ROI Calculator Send</h5>
+            <p>"Calculated your potential time savings based on a team your size: [X] hours/week recovered from video search and management. Here's the full breakdown." (Use Claude to generate customized ROI calculation)</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 60</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Gartner Recognition + Competitive Comparison</h5>
+            <p>"EnterpriseTube is a Gartner-recognized platform built specifically for regulated industries. Here's how it compares to [their current vendor] on security, deployment flexibility, and AI capabilities."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BULK COMPLIANCE NURTURE -->
+    <div id="nur-bulk" class="tab-content nur">
+      <h2 class="section-title">Bulk Compliance (High Urgency) — 30-Day Sprint Sequence</h2>
+      <div class="alert alert-red" style="margin-bottom:1.5rem;">
+        <strong>These deals have external urgency — move fast.</strong> Regulatory deadline creates a natural close date. Every day of delay is a day of compliance risk for the prospect. Compress the sequence.
+      </div>
+      <div class="nurture-track">
+        <div class="nurture-item">
+          <div class="nurture-day">Day 1</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Compliance Deadline Intelligence Email</h5>
+            <p>"[Regulation] enforcement deadline for call recording data is [X months away]. Organizations with legacy archives face fines of up to [Y]. VIDIZMO has processed [X] hours of recordings for [comparable company type] — can I share how we scoped and priced this in 48 hours?"</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 3</div>
+          <div class="nurture-channel">Phone</div>
+          <div class="nurture-body">
+            <h5>Direct Call — CCO or General Counsel</h5>
+            <p>Go straight to the compliance decision maker. "We've been helping organizations with [their exact regulation] deadline. I'd like 15 minutes to walk you through a scoping approach and give you a ballpark timeline for your archive size."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 5</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Scoping Questionnaire + Free Estimate Offer</h5>
+            <p>Send a 6-question scoping form. "Complete this in 10 minutes and we'll send you a pricing estimate and timeline within 24 hours — no commitment required."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 10</div>
+          <div class="nurture-channel">Email + Phone</div>
+          <div class="nurture-body">
+            <h5>Sample POC — "We Redacted 100 of Your Files for Free"</h5>
+            <p>If they've provided sample files: send back redacted versions within 48 hours. This is the highest-conversion activity in this sequence — nothing closes a compliance buyer faster than seeing their actual files handled correctly.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 18</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Formal Proposal Delivery</h5>
+            <p>Project scope, pricing tiers (volume-based), timeline, data security certifications (CJIS, SOC2, ISO27001), deployment options, and transition to recurring SaaS plan for ongoing compliance.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 30</div>
+          <div class="nurture-channel">Call</div>
+          <div class="nurture-body">
+            <h5>Close Call — Commercial Lead + CCO</h5>
+            <p>Decision call. Commercial Lead leads. Address final objections. Reference regulatory deadline as natural close date. Have MSA and SOW ready for same-day signature if buyer is ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPANSION NURTURE -->
+    <div id="nur-expand" class="tab-content nur">
+      <h2 class="section-title">Post-Sale Expansion Nurture — Land to Platform</h2>
+      <div class="nurture-track">
+        <div class="nurture-item">
+          <div class="nurture-day">Day 30</div>
+          <div class="nurture-channel">Account Mgr</div>
+          <div class="nurture-body">
+            <h5>30-Day Check-In + Usage Review</h5>
+            <p>Review deployment metrics. How many videos processed? Time saved? Any friction? Resolve any issues immediately. Begin relationship with IT and Records teams (not just the economic buyer).</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 60</div>
+          <div class="nurture-channel">AE + AM</div>
+          <div class="nurture-body">
+            <h5>DEMS Discovery Trigger</h5>
+            <p>"You're processing [X] videos/week through Redactor — where are those original files living right now? We have agencies managing all of that centrally in our evidence platform. Want me to show you what that looks like?" This is the DEMS expansion seed.</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 90</div>
+          <div class="nurture-channel">Email</div>
+          <div class="nurture-body">
+            <h5>Case Study Request + Reference Program</h5>
+            <p>"Your results have been remarkable — would you be willing to be featured in a case study? We'd also like to list you as a reference for peer agencies in [Region]. In exchange, early access to our roadmap features."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 120</div>
+          <div class="nurture-channel">PS Industry Lead</div>
+          <div class="nurture-body">
+            <h5>Intelligence Hub Design Partner Conversation</h5>
+            <p>PS Industry Lead joins call: "We're inviting 5 agencies to be founding partners on our AI intelligence platform. Given how you're using Redactor, you're exactly the right profile. This is the conversation I'd want to have with you before we open it publicly."</p>
+          </div>
+        </div>
+        <div class="nurture-item">
+          <div class="nurture-day">Day 180</div>
+          <div class="nurture-channel">QBR</div>
+          <div class="nurture-body">
+            <h5>Quarterly Business Review — Renewal + Expansion</h5>
+            <p>Formal QBR with ROI documentation: cost saved vs. manual redaction, hours recovered, FOIA response time improvement. Present DEMS proposal if not yet closed. Discuss renewal pricing for multi-year lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ CONTENT PLAN -->
+<section id="content">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Content Marketing Plan · AI-First Production</div>
+      <h1>Content Marketing Plan</h1>
+      <p>A 12-month content program built for your AI-first organic growth team: 1 SEO manager, 2 content strategists, 2 UX, 2 developers, and everyone in the org using Claude. Five content pillars, one for each revenue stream, all mapped to buyer intent.</p>
+    </div>
+
+    <h2 class="section-title">Five Content Pillars</h2>
+    <div class="pillar-grid">
+      <div class="pillar" style="border-color:var(--accent);">
+        <div class="pillar-icon">🔴</div>
+        <h4>Redactor Compliance</h4>
+        <p>FOIA, HIPAA, PCI, GDPR enforcement. How-to guides for practitioners.</p>
+      </div>
+      <div class="pillar" style="border-color:var(--steel);">
+        <div class="pillar-icon">🔵</div>
+        <h4>Evidence Intelligence</h4>
+        <p>DEMS best practices, chain of custody, AI in law enforcement, Brady compliance.</p>
+      </div>
+      <div class="pillar" style="border-color:var(--green);">
+        <div class="pillar-icon">🟢</div>
+        <h4>Enterprise Video</h4>
+        <p>Training ROI, L&D trends, secure video platform comparison, Microsoft Stream migration.</p>
+      </div>
+      <div class="pillar" style="border-color:var(--gold);">
+        <div class="pillar-icon">🟡</div>
+        <h4>AI in Practice</h4>
+        <p>Responsible AI for law enforcement, LLM selection, on-prem AI advantages, Intelligence Hub.</p>
+      </div>
+      <div class="pillar" style="border-color:#888;">
+        <div class="pillar-icon">⚪</div>
+        <h4>Procurement Guides</h4>
+        <p>How to buy software without an RFP. Cooperative purchasing vehicles. Sole-source justification.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Priority SEO Keyword Clusters</h2>
+    <div class="two-col">
+      <div>
+        <table>
+          <tr><th>Keyword Cluster</th><th>Intent</th><th>Pillar</th></tr>
+          <tr><td>body camera redaction software</td><td>Buy</td><td><span class="tag tag-red">Redactor</span></td></tr>
+          <tr><td>FOIA video redaction for police</td><td>Buy</td><td><span class="tag tag-red">Redactor</span></td></tr>
+          <tr><td>PCI DSS call recording redaction</td><td>Buy/Research</td><td><span class="tag tag-red">Redactor</span></td></tr>
+          <tr><td>HIPAA video redaction healthcare</td><td>Buy</td><td><span class="tag tag-red">Redactor</span></td></tr>
+          <tr><td>digital evidence management system law enforcement</td><td>Buy</td><td><span class="tag tag-blue">DEMS</span></td></tr>
+          <tr><td>body cam evidence management software</td><td>Buy</td><td><span class="tag tag-blue">DEMS</span></td></tr>
+          <tr><td>Sourcewell law enforcement software</td><td>Procurement</td><td>⚪ Procurement</td></tr>
+          <tr><td>buy public safety software without RFP</td><td>Procurement</td><td>⚪ Procurement</td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr><th>Keyword Cluster</th><th>Intent</th><th>Pillar</th></tr>
+          <tr><td>enterprise video platform HIPAA compliant</td><td>Buy</td><td><span class="tag tag-green">ETube</span></td></tr>
+          <tr><td>Microsoft Stream migration alternatives</td><td>Buy</td><td><span class="tag tag-green">ETube</span></td></tr>
+          <tr><td>on-premises enterprise video platform</td><td>Buy</td><td><span class="tag tag-green">ETube</span></td></tr>
+          <tr><td>on-premises AI law enforcement</td><td>Research</td><td><span class="tag tag-gold">IHub</span></td></tr>
+          <tr><td>AI video search evidence platform</td><td>Research</td><td><span class="tag tag-gold">IHub</span></td></tr>
+          <tr><td>call recording redaction compliance bulk</td><td>Buy</td><td><span class="tag tag-red">Redactor</span></td></tr>
+          <tr><td>NASPO ValuePoint technology contracts law enforcement</td><td>Procurement</td><td>⚪ Procurement</td></tr>
+          <tr><td>Axon alternatives DEMS</td><td>Buy/Competitive</td><td><span class="tag tag-blue">DEMS</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">12-Month Content Calendar</h2>
+    <div class="timeline">
+      <div class="timeline-col">
+        <div class="qtr">Q1 — Foundation</div>
+        <ul>
+          <li>🔴 Ultimate Guide to FOIA Video Redaction by State</li>
+          <li>⚪ "How to Buy Redaction Software Using Sourcewell" (landing page)</li>
+          <li>🔵 Body Cam Evidence Management Buyer's Guide</li>
+          <li>🟢 Why Enterprises Are Leaving Microsoft Stream in 2026</li>
+          <li>🔴 PCI DSS Call Recording Compliance: What You're Missing</li>
+          <li>⚪ Cooperative Purchasing Vehicles for Public Safety Software</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Q2 — Authority</div>
+        <ul>
+          <li>🔴 State-by-State Body Cam Mandate Compliance Dashboard</li>
+          <li>🔵 DEMS vs Legacy Evidence Management: ROI Calculator</li>
+          <li>🟢 Healthcare Enterprise Video Platform Comparison 2026</li>
+          <li>🟡 Responsible AI in Law Enforcement: A Practitioner's Guide</li>
+          <li>🔴 Bulk Call Recording Redaction: Insurance Industry Report</li>
+          <li>🔵 DA Office Digital Evidence Management: Complete Guide</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Q3 — Conversion</div>
+        <ul>
+          <li>🔴 3 Case Studies: How Agencies Reduced FOIA Processing by 90%</li>
+          <li>🔵 DEMS Implementation Guide: 90-Day Deployment Plan</li>
+          <li>🟡 On-Premises AI for Law Enforcement: Everything You Need to Know</li>
+          <li>🟢 Enterprise Video ROI Calculator (interactive tool)</li>
+          <li>🔴 Axon Redaction vs VIDIZMO Redactor: Independent Comparison</li>
+          <li>⚪ Sole-Source Justification Template for Video Redaction Software</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Q4 — Scale</div>
+        <ul>
+          <li>🟡 Intelligence Hub Design Partner Program: Apply Now</li>
+          <li>🔴 Annual State of Video Privacy Compliance Report 2026</li>
+          <li>🔵 Cross-Agency Evidence Sharing: Technical Implementation Guide</li>
+          <li>🟢 Enterprise Video Trends for 2027: Research Report</li>
+          <li>🔴 HIPAA PHI Redaction for Healthcare Networks: Full Guide</li>
+          <li>🟡 LLM Selection for On-Premises Enterprise AI: Comparison Matrix</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">Content Production Workflow (AI-First)</h2>
+    <div class="two-col">
+      <div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-line"></div>
+            <div class="step-body">
+              <div class="step-title">Signal Collection (Monday)</div>
+              <div class="step-desc">AEs submit weekly: top 3 objections heard, search terms prospects used, questions in demo calls. Claude synthesizes into content brief.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-line"></div>
+            <div class="step-body">
+              <div class="step-title">SEO Research (Tuesday)</div>
+              <div class="step-desc">SEO Manager runs keyword gap analysis against content brief. Prioritizes by search volume × deal size × competitive gap. Assigns to content strategist.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-line"></div>
+            <div class="step-body">
+              <div class="step-title">Claude AI First Draft (Tuesday–Wednesday)</div>
+              <div class="step-desc">Content strategist uses Claude to research, outline, and produce first draft. All drafts require factual grounding from VIDIZMO's own content + market research sources.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-line"></div>
+            <div class="step-body">
+              <div class="step-title">Industry Lead Review (Thursday)</div>
+              <div class="step-desc">PS Industry Lead or Commercial Lead reviews for accuracy of compliance terminology, procurement details, and practitioner language. Returns with edits within 24 hrs.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-line"></div>
+            <div class="step-body">
+              <div class="step-title">UX/Design + Publish (Friday)</div>
+              <div class="step-desc">UX team formats and adds visual assets. Published with lead capture or CTA. Ops manager routes inbound from asset to appropriate AE within 24 hours.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Content Distribution Channels</h2>
+        <table>
+          <tr><th>Channel</th><th>Content Type</th><th>Owner</th></tr>
+          <tr><td>VIDIZMO Blog (SEO)</td><td>Long-form guides, how-tos, state compliance posts</td><td>SEO Mgr + Strategists</td></tr>
+          <tr><td>LinkedIn (Organic)</td><td>Insight posts, use case carousels, data graphics</td><td>AEs + Marketing Mgr</td></tr>
+          <tr><td>Email Nurture (HubSpot)</td><td>Use case newsletters, case studies, product updates</td><td>Marketing Mgr</td></tr>
+          <tr><td>Webinars / Live Events</td><td>Compliance briefings, product demos, peer discussions</td><td>Industry Leads + AEs</td></tr>
+          <tr><td>Partner Content (Carahsoft)</td><td>Co-branded guides for government buyers</td><td>Partnership Resource</td></tr>
+          <tr><td>IACP / Conference Assets</td><td>One-pagers, demo leave-behinds, booth materials</td><td>UX + Marketing Mgr</td></tr>
+          <tr><td>YouTube / EnterpriseTube</td><td>Demo videos, product walkthroughs, case study videos</td><td>Developers + UX</td></tr>
+        </table>
+
+        <h2 class="section-title" style="margin-top:2rem;">Claude AI Usage — Content Team</h2>
+        <ul class="bullets">
+          <li><strong>Research:</strong> Competitive analysis, regulation text synthesis, market statistics</li>
+          <li><strong>First drafts:</strong> SEO-optimized long-form content using brief + sources</li>
+          <li><strong>Personalization:</strong> Agency-specific outreach email personalization at scale</li>
+          <li><strong>SEO optimization:</strong> Title variants, meta descriptions, schema markup suggestions</li>
+          <li><strong>Social adaptation:</strong> Turn 2,000-word guide into 10 LinkedIn posts in 15 minutes</li>
+          <li><strong>RFP content:</strong> Draft and refine proposal sections from response library</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ RFP RESOURCE -->
+<section id="rfp">
+  <div class="container">
+    <div class="rfp-hero">
+      <h2>🏆 RFP Resource Center</h2>
+      <p>Government market revenue is heavily RFP-driven. Win rates on bids where pre-RFP relationship was established: 40–60%+. Without prior engagement: under 15%. This section defines your RFP strategy, seasoned resource profile, and response system.</p>
+    </div>
+
+    <h2 class="section-title">The RFP Reality for VIDIZMO</h2>
+    <div class="two-col">
+      <div>
+        <div class="alert alert-gold">
+          <strong>Industry data:</strong> Average RFP win rate across all industries is 45% (2025). New business development in government: 8–15% without pre-engagement, 40–60% with a pre-existing relationship. Incumbent win rate: 60–90%. <em>The goal is to never be a cold bidder.</em>
+        </div>
+        <ul class="bullets">
+          <li><strong>Government deals are often pre-wired:</strong> Agencies frequently write specs around an existing solution or preferred vendor. Entering the RFP cold is extremely expensive and usually fails.</li>
+          <li><strong>Cooperative purchasing vehicles eliminate most RFPs:</strong> If an agency is enrolled in Sourcewell/NASPO, they can bypass competitive RFPs entirely. This is your #1 RFP avoidance strategy.</li>
+          <li><strong>Sole-source justification:</strong> On-premises AI deployment requirements (CJIS, classified environments) may qualify for sole-source justification. PS Industry Lead should guide this.</li>
+          <li><strong>Spec influence:</strong> AMs who build relationships before RFP release can influence requirements language. Include VIDIZMO-specific capabilities in your pre-RFP agency conversations.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title">RFP Volume Triggers</h2>
+        <table>
+          <tr><th>Trigger</th><th>Action</th></tr>
+          <tr><td>Body cam contract renewal approaching</td><td>Engage 6–12 months before — influence DEMS + Redactor specs</td></tr>
+          <tr><td>FOIA lawsuit or compliance incident</td><td>Immediate outreach — agency now has urgency and budget justification</td></tr>
+          <tr><td>New police chief / IT director hired</td><td>New leaders often replace legacy systems — prime relationship-building window</td></tr>
+          <tr><td>State body cam mandate passed</td><td>All agencies in state now need compliant redaction — rapid outreach campaign</td></tr>
+          <tr><td>City budget cycle (typically Oct–Jan)</td><td>Tech proposals submitted 3–4 months before FY start. Engage September at latest.</td></tr>
+          <tr><td>Commercial regulatory deadline</td><td>Bulk compliance deal — 30-day sprint sequence, not RFP</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="section-title">The Seasoned RFP Resource — Role Definition</h2>
+
+    <div class="resource-box">
+      <div class="res-header">
+        <div class="res-badge">New Hire · Priority</div>
+        <div class="res-star">⭐ Seasoned Resource</div>
+      </div>
+      <h3>Senior Proposal Manager / RFP Strategist</h3>
+      <div class="res-role">Shared resource across all revenue streams · Reports to Head of Business Development</div>
+      <br>
+      <div class="rfp-grid">
+        <div class="rfp-box">
+          <h3>🎯 What "Seasoned" Means</h3>
+          <ul class="bullets">
+            <li>5+ years government proposal experience (federal, state, or local)</li>
+            <li>APMP certification (Bid and Proposal Management) preferred</li>
+            <li>Knows FAR, DFARS, cooperative purchasing regulations</li>
+            <li>Has won competitive bids in public safety, law enforcement, or government tech</li>
+            <li>Can read a government RFP and immediately identify the win theme, evaluation criteria weighting, and any spec traps</li>
+            <li>Has managed a proposal response library and can build one from scratch</li>
+            <li>Comfortable using AI tools (Claude) to accelerate draft production</li>
+          </ul>
+        </div>
+        <div class="rfp-box">
+          <h3>📋 Core Responsibilities</h3>
+          <ul class="bullets">
+            <li><strong>Bid/No-Bid decisions:</strong> Reviews all incoming RFPs within 24 hrs, recommends pursue/decline with rationale</li>
+            <li><strong>Proposal library:</strong> Builds and maintains organized response library — boilerplate technical sections, past performance, compliance narratives, pricing templates</li>
+            <li><strong>Response management:</strong> Owns end-to-end response process — kick-off, content collection, writing, review, submission</li>
+            <li><strong>Win strategy:</strong> Develops win themes for each pursuit based on pre-RFP intelligence from AMs</li>
+            <li><strong>Cross-team coordination:</strong> Pulls content from SE (technical), AEs (win themes), Industry Leads (domain accuracy), Legal (T&Cs)</li>
+            <li><strong>Debrief analysis:</strong> Analyzes won and lost bids, improves response quality each cycle</li>
+          </ul>
+        </div>
+      </div>
+      <div class="res-grid">
+        <div class="res-col">
+          <h5>KPIs</h5>
+          <ul>
+            <li>Win rate on submitted bids: ≥35% (new biz), ≥70% (incumbent/extension)</li>
+            <li>Proposals submitted per month: 4–8</li>
+            <li>Average response turnaround: ≤10 business days</li>
+            <li>Library coverage: 80%+ of standard RFP sections covered by boilerplate</li>
+            <li>Debrief completion rate: 100% of losses debriefed</li>
+          </ul>
+        </div>
+        <div class="res-col">
+          <h5>Claude AI Usage — This Role</h5>
+          <ul>
+            <li>Parse and summarize incoming RFPs in minutes (upload PDF → ask Claude to identify evaluation criteria, weight, red flags)</li>
+            <li>Draft technical sections from library + requirements in hours, not days</li>
+            <li>Compliance matrix generation — cross-reference every RFP requirement vs. response library</li>
+            <li>Competitive positioning — research incumbent and competing vendors for each bid</li>
+            <li>Pricing model narrative — translate spreadsheet into compelling pricing rationale</li>
+            <li>Post-award debrief analysis — identify patterns in win/loss data</li>
+          </ul>
+        </div>
+        <div class="res-col">
+          <h5>Proposal Library — Priority Sections to Build</h5>
+          <ul>
+            <li>Company overview & VIDIZMO background</li>
+            <li>Technical architecture — all 4 deployment modes</li>
+            <li>CJIS compliance narrative</li>
+            <li>HIPAA/GDPR/PCI compliance narrative</li>
+            <li>AI ethics & responsible AI statement</li>
+            <li>Microsoft Solutions Partner credentials</li>
+            <li>Gartner/IDC recognition narrative</li>
+            <li>Past performance summaries (anonymized)</li>
+            <li>Buying vehicle reference list</li>
+            <li>Security & penetration testing documentation</li>
+            <li>SLA and support tiers</li>
+            <li>Implementation methodology</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">RFP Response Process</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">RFP Received → 24-Hour Bid/No-Bid Decision</div>
+          <div class="step-desc">Proposal Manager reviews immediately. Scores against matrix: incumbent position, relationship strength, technical fit, buying vehicle eligibility, competitive landscape, resources available. If score ≥ 70/100: pursue. Below: decline with explanation to AE.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">Kickoff + Win Strategy (Day 1–2)</div>
+          <div class="step-desc">Kickoff call: AE, Proposal Manager, PS or Commercial Lead, SE as needed. Define win theme. Assign section owners. Set internal review deadline (3 days before submission). Proposal Manager creates compliance matrix from Claude analysis.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">First Draft Production (Day 2–6)</div>
+          <div class="step-desc">Proposal Manager drafts 60% from library, uses Claude to fill gaps and customize to specific requirements. AE writes win narrative. SE writes technical sections. Industry Lead reviews compliance language.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">Review + Polish (Day 7–8)</div>
+          <div class="step-desc">Red team review by PS Industry Lead or Commercial Lead. Does the proposal answer the specific agency's specific pain? Is the win theme clear? Is every requirement addressed? UX team formats per submission requirements.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">Submit + Follow-Up (Day 9–10)</div>
+          <div class="step-desc">Proposal Manager submits. AE follows up with key stakeholder: "Wanted to let you know our proposal is in — happy to clarify any technical questions or schedule a product demonstration for your evaluation team." Post-submission relationship maintenance continues.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-line"></div>
+        <div class="step-body">
+          <div class="step-title">Post-Award Debrief (Win or Lose)</div>
+          <div class="step-desc">Request debrief from agency in all cases. Proposal Manager analyzes feedback, updates proposal library, shares win/loss patterns with leadership monthly. Every loss teaches something that wins the next bid.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">RFP Avoidance Strategies</h2>
+    <div class="rfp-grid">
+      <div class="rfp-box">
+        <h3>🛡️ Strategy 1: Lead with Cooperative Purchasing</h3>
+        <ul class="bullets">
+          <li>Every outbound message to public safety includes buying vehicle angle</li>
+          <li>Procurement guide for each state included in first proposal</li>
+          <li>Carahsoft partnership means agencies can buy through existing Carahsoft relationships</li>
+          <li>Goal: 60%+ of public safety deals close via cooperative vehicle, not RFP</li>
+        </ul>
+      </div>
+      <div class="rfp-box">
+        <h3>🏗️ Strategy 2: Spec Influence (Pre-RFP)</h3>
+        <ul class="bullets">
+          <li>AMs building relationships 12+ months before known contract renewals</li>
+          <li>PS Industry Lead provides language on CJIS, chain of custody, AI governance that agencies include in specs</li>
+          <li>Propose pilot or POC before RFP — incumbent advantage if successful</li>
+          <li>Participate in industry associations (IACP, NSA) where spec language originates</li>
+        </ul>
+      </div>
+      <div class="rfp-box">
+        <h3>📜 Strategy 3: Sole-Source Justification</h3>
+        <ul class="bullets">
+          <li>On-premises AI deployment for CJIS environments: few or no competitors qualify</li>
+          <li>PS Industry Lead drafts sole-source justification language for qualifying agencies</li>
+          <li>Use for classified environments, agencies with specific data residency requirements</li>
+          <li>Microsoft Solutions Partner status (Data & AI) supports unique capability claims</li>
+        </ul>
+      </div>
+      <div class="rfp-box">
+        <h3>⚡ Strategy 4: Emergency/Urgent Procurement</h3>
+        <ul class="bullets">
+          <li>FOIA lawsuits, compliance violations, data breaches create emergency procurement authority</li>
+          <li>Monitor public agency news for compliance incidents — outreach within 48 hours</li>
+          <li>Emergency procurement typically allows sole-source or streamlined bidding</li>
+          <li>Agencies can cite "immediate operational need" to bypass full RFP cycle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ REVENUE MODEL -->
+<section id="revenue">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Integrated Revenue Model · All Streams Combined</div>
+      <h1>$5M Revenue Model</h1>
+      <p>Full revenue model combining all four product streams, buying vehicle acceleration, partnership channel, and inbound organic growth. Conservative, Realistic, and Optimistic scenarios.</p>
+    </div>
+
+    <h2 class="section-title">Revenue by Stream — Full Year Forecast</h2>
+    <div class="rev-waterfall">
+      <div class="rev-row">
+        <div class="rev-label">🔴 Redactor — Public Safety (Transactional)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:28%;background:var(--accent);">$1.2M</div></div>
+        <div class="rev-amount">$800K–<span style="color:var(--accent);">$1.6M</span></div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">🔴 Redactor — Bulk Compliance (Commercial)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:16%;background:#c0392b;">$700K</div></div>
+        <div class="rev-amount">$400K–<span style="color:var(--accent);">$1.1M</span></div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">🔵 DEMS Deployments (Expansion)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:16%;background:var(--steel);">$700K</div></div>
+        <div class="rev-amount">$300K–<span style="color:var(--steel);">$1.2M</span></div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">🟢 EnterpriseTube (Commercial AE)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:9%;background:var(--green);">$400K</div></div>
+        <div class="rev-amount">$200K–<span style="color:var(--green);">$650K</span></div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">🟡 Intelligence Hub (Design Partners + Enterprise)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:9%;background:var(--gold);">$400K</div></div>
+        <div class="rev-amount">$150K–<span style="color:var(--gold);">$800K</span></div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">🟡 Intel Hub Upsell (Existing Deals)</div>
+        <div class="rev-track"><div class="rev-fill" style="width:5%;background:#b8860b;">$250K</div></div>
+        <div class="rev-amount">$100K–$500K</div>
+      </div>
+      <div class="rev-row">
+        <div class="rev-label">⚙️ Existing Base Retention + Expansion</div>
+        <div class="rev-track"><div class="rev-fill" style="width:26%;background:#555;">$1.1M</div></div>
+        <div class="rev-amount">$1.0M–$1.2M</div>
+      </div>
+    </div>
+
+    <div class="revenue-total">
+      <div class="lbl">Annual Revenue Forecast (Year 1)</div>
+      <div class="total-vals">
+        <div class="tv"><div class="num">$2.95M</div><div class="con">Conservative Floor</div></div>
+        <div class="tv"><div class="num gold">$4.8M</div><div class="con">Realistic Target</div></div>
+        <div class="tv"><div class="num green">$7.15M</div><div class="con">Optimistic Ceiling</div></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">90-Day Sprint — Activation Priorities</h2>
+    <div class="timeline">
+      <div class="timeline-col">
+        <div class="qtr">Weeks 1–2</div>
+        <ul>
+          <li>Brief all 7 PS AMs on buying vehicle angle — new outbound messaging live</li>
+          <li>Ops Manager builds agency-type-to-vehicle reference guide</li>
+          <li>PS Industry Lead begins weekly intel briefings to AMs</li>
+          <li>2 most experienced AMs reassigned to DEMS expansion in existing accounts</li>
+          <li>1 Commercial AE assigned exclusively to EnterpriseTube</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Weeks 3–6</div>
+        <ul>
+          <li>Content team launches procurement SEO cluster — first 4 pieces live</li>
+          <li>Partnership resource begins Carahsoft network activation (all 4 products)</li>
+          <li>Commercial Lead begins bulk compliance prospecting and first scoping calls</li>
+          <li>Seasoned RFP resource hired — begins building proposal library</li>
+          <li>First Intelligence Hub design partner conversations (Commercial Lead only)</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Month 2–3</div>
+        <ul>
+          <li>First buying-vehicle-facilitated Redactor deals close → case studies</li>
+          <li>DEMS expansion conversations initiated in all Redactor accounts 60+ days old</li>
+          <li>EnterpriseTube AE has 15+ active opportunities</li>
+          <li>First bulk compliance proposal delivered</li>
+          <li>Partnership resource enrolls VIDIZMO in top 5 state cooperative vehicles</li>
+        </ul>
+      </div>
+      <div class="timeline-col">
+        <div class="qtr">Month 4–6</div>
+        <ul>
+          <li>First bulk compliance deal closes ($100K+)</li>
+          <li>3–5 Intelligence Hub design partners signed</li>
+          <li>First DEMS expansion deals in existing Redactor accounts close</li>
+          <li>Inbound organic leads from procurement SEO cluster begin flowing</li>
+          <li>First QBRs conducted — renewal + expansion conversations active</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">The Critical Variables</h2>
+    <div class="cards">
+      <div class="card" style="border-top:4px solid var(--accent);">
+        <div class="card-title" style="margin-bottom:.75rem;">Variable 1: Buying Vehicle Messaging Speed</div>
+        <p style="font-size:13px;color:#555;">How fast does buying vehicle angle get embedded in every outbound sequence? Each month of delay costs ~$50K in extended deal cycles. Target: messaging active in Week 1.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--steel);">
+        <div class="card-title" style="margin-bottom:.75rem;">Variable 2: AM Government Market Fluency</div>
+        <p style="font-size:13px;color:#555;">Each month of learning curve costs 1–2 winnable deals per AM. Accelerating this from 6 months to 3 months via pod structure and Industry Lead involvement = ~$300K recovered.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--green);">
+        <div class="card-title" style="margin-bottom:.75rem;">Variable 3: Organic Inbound Quality</div>
+        <p style="font-size:13px;color:#555;">If SEO team targets right high-intent keywords, inbound leads begin Q3 — 20–40 qualified leads/month at 10% close rate = $500K–900K additional revenue. Wrong keywords = zero.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--gold);">
+        <div class="card-title" style="margin-bottom:.75rem;">Variable 4: Land-and-Expand Discipline</div>
+        <p style="font-size:13px;color:#555;">AMs must plant DEMS and Intel Hub seeds in every Redactor deployment at Day 1. Without explicit expansion triggers at Day 30/60/90, platform revenue won't materialize.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-green" style="margin-top:2rem;">
+      <strong>Bottom Line:</strong> $3M is now your floor. $4.8M is the realistic target with disciplined execution across all five revenue streams. $7M+ is achievable if Intelligence Hub design partner deployments mature as expected and two or three bulk compliance deals close at $200K+ each. The org has everything it needs. The only remaining variable is execution discipline in the first 90 days.
+    </div>
+  </div>
+</section>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0,0);
+  return false;
+}
+
+function switchTab(group, id, el) {
+  document.querySelectorAll('.tab-content.' + group).forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + group + "'")) {
+      b.classList.remove('active');
+    }
+  });
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
